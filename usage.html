@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geopic Usage</title>
+    <meta name="description" content="Geopic's usage limits, and how to run your own copy">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --fg: #222222;
+            --muted: #666666;
+            --link: #0066cc;
+            --rule: #e4e4e4;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #161616;
+                --fg: #e6e6e6;
+                --muted: #a0a0a0;
+                --link: #6aa9ff;
+                --rule: #333333;
+            }
+        }
+
+        body {
+            font-family: sans-serif;
+            line-height: 1.55;
+            background: var(--bg);
+            color: var(--fg);
+            max-width: 42em;
+            margin: 0 auto;
+            padding: 24px 16px 48px;
+        }
+
+        h1 {
+            font-size: 1.6em;
+            margin-bottom: 0.2em;
+        }
+
+        h2 {
+            font-size: 1.15em;
+            margin-top: 1.8em;
+            padding-top: 0.8em;
+            border-top: 1px solid var(--rule);
+        }
+
+        a {
+            color: var(--link);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Geopic usage limits</h1>
+    <p>
+        Geopic is a free hobby project. To keep costs under control, its use of Google Maps is capped each
+        day, and the cap is shared by all visitors.
+    </p>
+
+    <h2>If the map or place search stops working</h2>
+    <p>Today's limit may have been reached. It resets at midnight Pacific time.</p>
+
+    <h2>Want your own limits?</h2>
+    <p>
+        Geopic is open source: run your own copy, locally or in the cloud, from
+        <a href="https://github.com/uniware/geopic">github.com/uniware/geopic</a>. You'll need your own
+        Microsoft app registration (for OneDrive) and your own Google Maps API key with billing enabled.
+        Google may charge you for usage beyond its free allowance. See the
+        <a href="https://github.com/uniware/geopic#contributing-and-self-hosting">setup instructions</a>.
+    </p>
+
+    <p><a href="./">&larr; Back to Geopic</a></p>
+</body>
+
+</html>
