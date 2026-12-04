@@ -90,6 +90,29 @@ work there, so if you are forking for your own domain, you'll need to get your o
 **Hosting on Vercel.** `vercel.json` already runs `npm run build`, which generates `config.ts` from the environment
 variables `CLIENT_ID`, `GOOGLE_MAPS_KEY` and the optional `GA_MEASUREMENT_ID` (see `scripts/generate-config.js`).
 Set them in Project Settings > Environment Variables; Vercel then deploys each push to your production branch.
+Changing a variable only takes effect after a redeploy.
+
+**Controlling Google Maps costs.** On a paid Google Cloud account, usage beyond the free monthly allowance is
+charged to your card. Do all of the following in the project that owns your key:
+* **Restrict the key** (APIs & Services > Credentials). Set both Application restrictions > Websites (your domain,
+  e.g. `https://geopic.glopal.net/*`) and API restrictions (Maps JavaScript API and Places API (New)). The key is
+  visible to anyone who views the site, and a script can fake the website it comes from, so also set quotas.
+* **Set daily quotas** (Google Maps Platform > Quotas) to 322 on each of these "per day" rows (names may differ
+  slightly):
+
+  | API | Quota | Used when | Free per month |
+  |---|---|---|---|
+  | Maps JavaScript API | Map loads | the page loads the map | 10,000 |
+  | Places API (New) | AutocompletePlacesRequest | typing in the filter box (even for keyword filtering) | 10,000 |
+  | Places API (New) | GetPlaceRequest | picking a place suggestion | 10,000 |
+
+  322 × 31 = 9,982, which stays within each allowance. Once a quota is used up, that feature stops working for all
+  visitors until midnight Pacific time. The allowances are shared by all projects on the same billing account, so
+  lower the quotas if other projects use the same items. These quotas don't cover other APIs or methods.
+* **Add a budget alert** (Billing > Budgets & alerts), e.g. a monthly budget of 1 in your billing currency, with
+  promotional credits unchecked. It only sends email and does not stop charges.
+
+Allowances and prices can change; check [Google Maps Platform pricing](https://developers.google.com/maps/billing-and-pricing/pricing).
 
 I made a funny observation. The OneDrive thumbnail urls are 1.8k long. The small thumbnail content itself
 when encoded as a data-url is just 2.0k long. So it'd be better for OneDrive to serve them as data!
