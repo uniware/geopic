@@ -106,9 +106,16 @@
             float: right;
         }
 
+        /* Sits below the thumbnails; the scroll area above it flex-grows, so this stays at the bottom of the side panel */
+        #footer {
+            padding: 6px 8px;
+            background-color: #f0f0f0;
+            text-align: center;
+        }
+
         .footer-link {
-            margin-left: 0.4em;
-            font-size: 0.85em;
+            margin: 0 0.4em;
+            font-size: 0.8em;
             color: #777;
             text-decoration: none;
         }
@@ -670,6 +677,13 @@
         <!-- THE THUMBNAILS! -->
         <div id="thumbnails-scroll-area">
             <div id="thumbnails-grid"></div>
+        </div>
+
+        <!-- THE FOOTER LINKS! Static, so they show in every login/indexing state. -->
+        <!-- Privacy is a required disclosure, e.g. of Google Analytics. Usage explains the daily Google Maps cap. -->
+        <div id="footer">
+            <a class="footer-link" href="privacy.html" target="_blank">Privacy</a>
+            <a class="footer-link" href="usage.html" target="_blank">Usage</a>
         </div>
     </div>
 
